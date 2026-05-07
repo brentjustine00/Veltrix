@@ -1,26 +1,132 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0e0c09;
+  --panel: #1a1710;
+  --surface: #221f18;
+  --text: #f5f0e8;
+  --muted: #a89f8c;
+  --amber: #f59e0b;
+  --orange: #f97316;
+  --rose: #fb7185;
+
+  --ring: color-mix(in oklab, var(--amber), transparent 60%);
+  --border-hard: color-mix(in oklab, var(--amber), transparent 55%);
+  --border-subtle: color-mix(in oklab, var(--text), transparent 85%);
+  --shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+  --shadow-soft: 0 24px 80px rgba(0, 0, 0, 0.4);
+  --glow-amber: 0 0 80px rgba(245, 158, 11, 0.15);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-panel: var(--panel);
+  --color-surface: var(--surface);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-accent-amber: var(--amber);
+  --color-accent-orange: var(--orange);
+  --color-accent-rose: var(--rose);
+
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  --font-display: var(--font-syne), var(--font-dm-sans), ui-sans-serif,
+    system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--bg);
+  color: var(--text);
+  text-rendering: geometricPrecision;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+::selection {
+  background: color-mix(in oklab, var(--amber), transparent 55%);
+  color: #000;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  width: 0px;
+  height: 0px;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Brutalist borders */
+.border-hard {
+  border: 2px solid var(--border-hard);
+}
+
+.border-subtle {
+  border: 1px solid var(--border-subtle);
+}
+
+.border-left-amber {
+  border-left: 3px solid var(--amber);
+}
+
+/* Amber glow */
+.glow-amber {
+  box-shadow: var(--glow-amber);
+}
+
+/* Coarse grain texture — lightweight for mobile */
+.grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='.12'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+  opacity: 0.3;
+  pointer-events: none;
+  contain: strict;
+}
+
+@media (max-width: 767px) {
+  /* Reduce expensive blending on small/mobile GPUs */
+  .grain {
+    mix-blend-mode: normal;
+    opacity: 0.14;
+  }
+}
+
+/* Blueprint grid background */
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(245, 158, 11, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 158, 11, 0.03) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* Amber pulse keyframes */
+@keyframes pulse-amber {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.pulse-amber {
+  animation: pulse-amber 2.5s ease-in-out infinite;
+}
+
+/* Marquee animation */
+@keyframes marquee-left {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes marquee-right {
+  0% { transform: translateX(-50%); }
+  100% { transform: translateX(0); }
+}
+
+.marquee-left {
+  animation: marquee-left 28s linear infinite;
+}
+
+.marquee-right {
+  animation: marquee-right 32s linear infinite;
 }
